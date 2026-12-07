@@ -50,15 +50,31 @@ jobs:
         run: python manage.py migrate --noinput
 
       - name: Start the new version in the background
-        working-directory: ${{ env.DEPLOY_DIR }}
-        env:
-          RUNNER_TRACKING_ID: "" # keeps the server alive after the job ends
         run: |
+          # A process started directly from a step is stopped when the step ends.
+          # Windows (WMI) starts the server as a separate process instead, so it
+          # keeps running after the workflow has finished.
           $python = (Get-Command python).Source
-          Start-Process -FilePath $python -ArgumentList "manage.py", "runserver", "127.0.0.1:8000", "--noreload" -WorkingDirectory $env:DEPLOY_DIR -WindowStyle Hidden -RedirectStandardOutput "server.log" -RedirectStandardError "server-error.log"
-          Start-Sleep -Seconds 5
+          $command = "cmd.exe /c `"`"$python`" -u manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1`""
+          $result = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+            CommandLine      = $command
+            CurrentDirectory = $env:DEPLOY_DIR
+          }
+          if ($result.ReturnValue -ne 0) { throw "Could not start the server ($($result.ReturnValue))." }
+          Write-Output "Server started with process id $($result.ProcessId)."
 
       - name: Check the deployed version
         run: |
-          $version = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/version/).Content
-          Write-Output "Deployed version $version on http://127.0.0.1:8000"
+          # Give the server up to 60 seconds to start.
+          for ($i = 1; $i -le 30; $i++) {
+            try {
+              $version = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/version/).Content
+              Write-Output "Deployed version $version on http://127.0.0.1:8000"
+              exit 0
+            } catch {
+              Start-Sleep -Seconds 2
+            }
+          }
+          Write-Output "The server did not start. Server log:"
+          Get-Content "$env:DEPLOY_DIR\server.log" -ErrorAction SilentlyContinue
+          exit 1
