@@ -1,0 +1,48 @@
+# EE471 Week 11 - Task 1: automatic semantic versioning.
+name: CI Semantic Versioning
+
+on:
+  # A merged pull request is also a push to main, so this covers both cases.
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    name: Semantic release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # semantic-release needs all commits and tags
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Set up Node.js (runs semantic-release)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+
+      - name: Set up Python (runs publish/bump_version.py)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install semantic-release and plugins
+        run: >
+          npm install --no-save
+          semantic-release
+          @semantic-release/changelog
+          @semantic-release/exec
+          @semantic-release/git
+          conventional-changelog-conventionalcommits@9
+
+      - name: Run semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: npx semantic-release
