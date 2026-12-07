@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v1.0.0...v1.1.0) (2026-12-07)
+
+* make manage.py executable ([9174902](https://github.com/Yigit043/EE471-Week11-CICD/commit/91749021fc60a9ef078325382c7e5c443e025f14))
+
+### Features
+
+* Readme file changed feature. ([ab3010a](https://github.com/Yigit043/EE471-Week11-CICD/commit/ab3010a9ec80b5743803f9e57b284c898fb039d5))
+
 ## 1.0.0 (2026-12-07)
 
 * add Django backend from week 10 ([cbd9447](https://github.com/Yigit043/EE471-Week11-CICD/commit/cbd944737c6cf07d5196626a00153781c9db78f3))
