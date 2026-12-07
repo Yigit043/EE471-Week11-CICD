@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* Readme file changed major.
+* Readme file changed major.
+
+* Merge pull request [#3](https://github.com/Yigit043/EE471-Week11-CICD/issues/3) from Yigit043/break/readme-file-changed ([b2bffae](https://github.com/Yigit043/EE471-Week11-CICD/commit/b2bffae80ce8923cae815b5a868eb631e784b492))
+* Readme file changed major. ([0384644](https://github.com/Yigit043/EE471-Week11-CICD/commit/03846447e4a22d8d6f7cbfb6fdcf83c1a338a501))
+
 ## [1.1.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v1.0.0...v1.1.0) (2026-12-07)
 
 * make manage.py executable ([9174902](https://github.com/Yigit043/EE471-Week11-CICD/commit/91749021fc60a9ef078325382c7e5c443e025f14))
