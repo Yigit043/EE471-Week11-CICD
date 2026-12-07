@@ -1,0 +1,64 @@
+# EE471 Week 11 - Task 3: deploy the Django app to localhost:8000.
+name: CD Localhost
+
+on:
+  workflow_run:
+    workflows: ["CI Semantic Versioning"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Deploy to localhost:8000
+    # Only deploy when the versioning workflow finished successfully.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Pull the latest code from main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Choose the deploy folder (outside the runner workspace)
+        run: Add-Content -Path $env:GITHUB_ENV -Value "DEPLOY_DIR=$env:USERPROFILE\ee471-deploy"
+
+      - name: Stop the previously running app
+        run: |
+          $old = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue
+          if ($old) {
+            $old | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+            Write-Output "Stopped the old server."
+          } else {
+            Write-Output "No server was running on port 8000."
+          }
+
+      - name: Copy the new version to the deploy folder
+        run: |
+          # The database is kept, everything else is replaced.
+          robocopy . $env:DEPLOY_DIR /MIR /XD .git .github node_modules __pycache__ /XF db.sqlite3 *.log /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { exit 1 } else { exit 0 }
+
+      - name: Install dependencies
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: python -m pip install -r requirements.txt
+
+      - name: Apply database migrations
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: python manage.py migrate --noinput
+
+      - name: Start the new version in the background
+        working-directory: ${{ env.DEPLOY_DIR }}
+        env:
+          RUNNER_TRACKING_ID: "" # keeps the server alive after the job ends
+        run: |
+          $python = (Get-Command python).Source
+          Start-Process -FilePath $python -ArgumentList "manage.py", "runserver", "127.0.0.1:8000", "--noreload" -WorkingDirectory $env:DEPLOY_DIR -WindowStyle Hidden -RedirectStandardOutput "server.log" -RedirectStandardError "server-error.log"
+          Start-Sleep -Seconds 5
+
+      - name: Check the deployed version
+        run: |
+          $version = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/version/).Content
+          Write-Output "Deployed version $version on http://127.0.0.1:8000"
