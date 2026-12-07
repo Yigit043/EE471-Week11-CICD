@@ -1,0 +1,8 @@
+# Ruff settings (EE471 Week 11 - Task 2).
+target-version = "py312"
+
+[lint]
+# RUF012 asks for ClassVar annotations on mutable class attributes. Django's
+# ModelAdmin options and migrations use class-level lists by design, so this
+# rule is switched off for the project.
+ignore = ["RUF012"]

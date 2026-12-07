@@ -1,0 +1,31 @@
+# EE471 Week 11 - Task 2: lint testing before code reaches main.
+name: CI Linting
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Ruff lint and format check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff and pre-commit
+        run: pip install "ruff==0.17.6" pre-commit
+
+      - name: Lint with ruff (ruff check)
+        run: ruff check .
+
+      - name: Check formatting with ruff (ruff format)
+        run: ruff format --check .
+
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files --show-diff-on-failure

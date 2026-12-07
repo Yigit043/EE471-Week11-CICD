@@ -1,0 +1,12 @@
+# pre-commit hooks (EE471 Week 11 - Task 2).
+# They run on every "git commit" after "pre-commit install", and in CI with
+# "pre-commit run --all-files".
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # Linter: finds errors such as unused imports or undefined names.
+      - id: ruff-check
+        args: [--fix]
+      # Formatter: rewrites the code in one consistent style.
+      - id: ruff-format
