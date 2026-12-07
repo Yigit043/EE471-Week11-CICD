@@ -1,1 +1,13 @@
 # Changelog
+
+## 1.0.0 (2026-12-07)
+
+* add Django backend from week 10 ([cbd9447](https://github.com/Yigit043/EE471-Week11-CICD/commit/cbd944737c6cf07d5196626a00153781c9db78f3))
+* add localhost deployment pipeline ([a93b1b5](https://github.com/Yigit043/EE471-Week11-CICD/commit/a93b1b5b381454415651a91b0a6edf116828ce0c))
+* add ruff lint pipeline and format code ([98c39b2](https://github.com/Yigit043/EE471-Week11-CICD/commit/98c39b2c4fef8d9faaa6ca30448cc1e031bbd67c))
+* add semantic versioning pipeline ([d7a152e](https://github.com/Yigit043/EE471-Week11-CICD/commit/d7a152e636fbc4b7a0502b2c8ea3fd92890acf4d))
+* keep the deployed server running after the job ([c0f31d4](https://github.com/Yigit043/EE471-Week11-CICD/commit/c0f31d4b0c57ea06ac5f10dc219c1ef2deef4433))
+
+### Bug Fixes
+
+* Readme file changed fix. ([3873ab0](https://github.com/Yigit043/EE471-Week11-CICD/commit/3873ab0cf27359c5b8f1ab272758924469327139))
