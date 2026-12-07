@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/Yigit043/EE471-Week11-CICD/compare/v2.0.0...v2.0.1) (2026-12-07)
+
+* add an unused import ([4c85a70](https://github.com/Yigit043/EE471-Week11-CICD/commit/4c85a700f4d59ab44b04c2bb66f9be8e2a6408dd))
+
+### Bug Fixes
+
+* remove the unused import ([a3388bf](https://github.com/Yigit043/EE471-Week11-CICD/commit/a3388bfe460a82d97c984d07dfa4960512f0a184))
+
 ## [2.0.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
