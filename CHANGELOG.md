@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v2.0.1...v2.1.0) (2026-12-07)
+
+### Features
+
+* add a title to the polls page ([4588baf](https://github.com/Yigit043/EE471-Week11-CICD/commit/4588baf35bc9e372c7c2c336f231b3d5fa107a6a))
+
 ## [2.0.1](https://github.com/Yigit043/EE471-Week11-CICD/compare/v2.0.0...v2.0.1) (2026-12-07)
 
 * add an unused import ([4c85a70](https://github.com/Yigit043/EE471-Week11-CICD/commit/4c85a700f4d59ab44b04c2bb66f9be8e2a6408dd))
