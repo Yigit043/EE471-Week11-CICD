@@ -14,8 +14,8 @@ def version(request):
 
 
 def hello(request):
-    """Return a greeting, optionally personalised with a name."""
-    name = request.GET.get("name")
+    """Return a greeting for the required name parameter."""
+    name = (request.GET.get("name") or "").strip()
     if not name:
         return JsonResponse({"error": "The name parameter is required."}, status=400)
     return JsonResponse({"message": f"Hello, {name}!"})

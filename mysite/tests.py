@@ -11,6 +11,9 @@ class HelloAPITests(TestCase):
     def test_hello_without_name(self):
         response = self.client.get(reverse("hello"))
         self.assertEqual(response.status_code, 400)
-        self.assertEqual(
-            response.json(), {"error": "The name parameter is required."}
-        )
+        self.assertEqual(response.json(), {"error": "The name parameter is required."})
+
+    def test_hello_with_blank_name(self):
+        response = self.client.get(reverse("hello"), {"name": "   "})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json(), {"error": "The name parameter is required."})
