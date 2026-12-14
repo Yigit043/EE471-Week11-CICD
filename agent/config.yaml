@@ -564,6 +564,8 @@ terminal:
   container_memory: 5120        # Memory in MB (5120 = 5GB)
   container_disk: 51200         # Disk in MB (51200 = 50GB)
   container_persistent: true    # Persist filesystem across sessions (false = ephemeral)
+  env_passthrough:
+    - AGENT_GITHUB_PAT
 
 # -----------------------------------------------------------------------------
 # SUDO SUPPORT (works with ALL backends above)
