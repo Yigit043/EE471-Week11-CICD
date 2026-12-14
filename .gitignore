@@ -10,3 +10,7 @@ node_modules/
 
 # Local deployment logs
 *.log
+
+# Agent secrets
+.env
+!.env.example
