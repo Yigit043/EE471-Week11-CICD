@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.2.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v2.1.0...v2.2.0) (2026-12-14)
+
+* add daily tech digest job settings ([a4262d6](https://github.com/Yigit043/EE471-Week11-CICD/commit/a4262d6fc339778e83bc0e0293aba1ff5d971a8b))
+* add Hermes agent setup files ([ee5d5b2](https://github.com/Yigit043/EE471-Week11-CICD/commit/ee5d5b2f7fd8bfd2574af9f9c519e6a3092a7ddd))
+* add morning briefing job settings ([0db2eb4](https://github.com/Yigit043/EE471-Week11-CICD/commit/0db2eb4bb1d19d759acac787954170a9a4d673f7))
+* push release commits with a deploy key ([7687707](https://github.com/Yigit043/EE471-Week11-CICD/commit/768770749e607444cdb75b78cb6a07e742d2d26b))
+
+### Features
+
+* add hello API endpoint ([2731641](https://github.com/Yigit043/EE471-Week11-CICD/commit/273164152e687c9c9641aa25313063caabbe4084))
+
+### Bug Fixes
+
+* treat a blank name as missing ([b62dcf4](https://github.com/Yigit043/EE471-Week11-CICD/commit/b62dcf4970f0b3c7bf9392f0228d3cc6f17d885a))
+
 ## [2.1.0](https://github.com/Yigit043/EE471-Week11-CICD/compare/v2.0.1...v2.1.0) (2026-12-07)
 
 ### Features
