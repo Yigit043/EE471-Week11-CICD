@@ -38,6 +38,7 @@ const presetConfig = {
 module.exports = {
   // Releases are only made from the main branch.
   branches: ["main"],
+  repositoryUrl: "git@github.com:Yigit043/EE471-Week11-CICD.git",
   plugins: [
     // 1) Read the commit messages and decide the next version.
     ["@semantic-release/commit-analyzer", { preset: "conventionalcommits", parserOpts }],
